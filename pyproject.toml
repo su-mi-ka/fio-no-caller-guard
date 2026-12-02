@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fio-no-caller-guard"
+version = "0.1.0"
+description = "Find wiring-shaped Python functions (startup hooks, entry points) that nothing calls."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+no-caller-guard = "no_caller_guard.__main__:main"
+
+[tool.setuptools]
+packages = ["no_caller_guard"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
